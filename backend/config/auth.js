@@ -7,12 +7,15 @@ import { MongoClient } from "mongodb";
 
 // ============ ENVIRONMENT VALIDATION ============
 
-if (!process.env.MONGODB_URI) {
-  throw new Error("MONGODB_URI is missing in environment variables");
-}
+const requiredEnv = [
+  "MONGODB_URI",
+  "BETTER_AUTH_SECRET",
+];
 
-if (!process.env.BETTER_AUTH_SECRET) {
-  throw new Error("BETTER_AUTH_SECRET is missing in environment variables");
+for (const key of requiredEnv) {
+  if (!process.env[key]) {
+    throw new Error(`${key} is missing in environment variables`);
+  }
 }
 
 // ============ DATABASE CONNECTION ============
@@ -24,8 +27,8 @@ const db = client.db();
 
 const trustedOrigins = [
   "http://localhost:3000",
-  process.env.FRONTEND_URL,
-].filter(Boolean).map(origin => origin.replace(/\/$/, ""));
+  "https://ecocollect-smart-waste-platform.vercel.app",
+];
 
 // ============ BETTER AUTH CONFIGURATION ============
 
@@ -39,10 +42,10 @@ export const auth = betterAuth({
   // Authentication secret
   secret: process.env.BETTER_AUTH_SECRET,
 
-  // MongoDB database
+  // Database
   database: mongodbAdapter(db),
 
-  // Email and password authentication
+  // Email and password
   emailAndPassword: {
     enabled: true,
   },
@@ -55,10 +58,9 @@ export const auth = betterAuth({
     },
   },
 
-  // Additional user fields
+  // User additional fields
   user: {
     additionalFields: {
-
       phone: {
         type: "string",
         required: false,
@@ -77,14 +79,13 @@ export const auth = betterAuth({
         defaultValue: true,
         input: false,
       },
-
     },
   },
 
   // JWT plugin
   plugins: [jwt()],
 
-  // Allowed frontend origins
-  trustedOrigins,
+  // Frontend trusted origins
+  trustedOrigins: trustedOrigins,
 
 });
