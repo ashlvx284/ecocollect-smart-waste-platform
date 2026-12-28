@@ -1,9 +1,12 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { MessageCircle, X, Send, Loader2, Sparkles } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { useSession } from "@/lib/auth-client";
 
 export default function AiChatWidget() {
+  const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -17,6 +20,16 @@ export default function AiChatWidget() {
   const sendMessage = async (e) => {
     e.preventDefault();
     if (!input.trim() || loading) return;
+
+    if (!session?.user) {
+      setMessages((prev) => [
+        ...prev,
+        { role: "user", text: input.trim() },
+        { role: "ai", text: "Please log in first to use the EcoCollect AI Assistant." },
+      ]);
+      setInput("");
+      return;
+    }
 
     const userText = input.trim();
     setMessages((prev) => [...prev, { role: "user", text: userText }]);
@@ -74,6 +87,16 @@ export default function AiChatWidget() {
                 {m.text}
               </div>
             ))}
+            {!session?.user && (
+              <div className="text-center pt-2">
+                <Link
+                  href="/login"
+                  className="inline-block rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                >
+                  Login to Chat
+                </Link>
+              </div>
+            )}
             {loading && (
               <div className="flex items-center gap-2 text-xs text-gray-500">
                 <Loader2 className="h-4 w-4 animate-spin text-emerald-600" /> Thinking...
@@ -86,7 +109,7 @@ export default function AiChatWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about recycling..."
+              placeholder={session?.user ? "Ask about recycling..." : "Please login first..."}
               className="flex-1 rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
             <button
