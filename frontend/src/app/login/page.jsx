@@ -1,12 +1,10 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Recycle, Loader2 } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -22,9 +20,9 @@ export default function LoginPage() {
         setError(authErr.message || "Invalid email or password");
       } else {
         const role = data?.user?.role;
-        if (role === "ADMIN") router.push("/admin/dashboard");
-        else if (role === "OPERATOR") router.push("/operator/dashboard");
-        else router.push("/dashboard");
+        if (role === "ADMIN") window.location.href = "/admin/dashboard";
+        else if (role === "OPERATOR") window.location.href = "/operator/dashboard";
+        else window.location.href = "/dashboard";
       }
     } catch {
       setError("Login failed. Please try again.");
@@ -36,7 +34,7 @@ export default function LoginPage() {
   const handleGoogleLogin = async () => {
     await signIn.social({
       provider: "google",
-      callbackURL: "http://localhost:3000/dashboard",
+      callbackURL: `${window.location.origin}/dashboard`,
     });
   };
 
