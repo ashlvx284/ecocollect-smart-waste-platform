@@ -1,4 +1,5 @@
 "use client";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -36,7 +37,11 @@ export default function HomePage() {
       {/* Section 1: Hero */}
       <section className="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+          >
             <span className="inline-flex items-center gap-2 rounded-full bg-emerald-700/60 px-3 py-1 text-xs font-medium text-emerald-100 mb-4">
               <Leaf className="h-3.5 w-3.5" /> Cleaner Cities, Smarter Recycling
             </span>
@@ -60,14 +65,20 @@ export default function HomePage() {
                 Explore Services
               </Link>
             </div>
-          </div>
-          <div className="rounded-2xl overflow-hidden shadow-2xl border border-emerald-700/50 bg-emerald-800/40 p-2">
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="rounded-2xl overflow-hidden shadow-2xl border border-emerald-700/50 bg-emerald-800/40 p-2"
+          >
             <img
               src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=900&q=80"
               alt="Waste recycling bins"
               className="w-full h-80 object-cover rounded-xl"
             />
-          </div>
+          </motion.div>
         </div>
       </section>
 

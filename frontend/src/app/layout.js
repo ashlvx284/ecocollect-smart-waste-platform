@@ -1,7 +1,7 @@
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import AiChatWidget from "@/components/AiChatWidget";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import AiChatWidget from "../components/AiChatWidget";
 
 export const metadata = {
   title: "EcoCollect | Smart Waste Collection & Recycling",
