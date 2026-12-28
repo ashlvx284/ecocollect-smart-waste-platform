@@ -87,5 +87,11 @@ export const auth = betterAuth({
 
   // Frontend trusted origins
   trustedOrigins: trustedOrigins,
+  advanced: {
+    defaultCookieAttributes: {
+      sameSite: "none",
+      secure: true,
+    },
+  },
 
 });

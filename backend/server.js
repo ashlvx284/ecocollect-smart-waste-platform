@@ -54,13 +54,12 @@ const corsOptions = {
 app.use(cors(corsOptions));
 
 // ============ BODY PARSER ============
-
+app.all("/api/auth/*splat", toNodeHandler(auth));
 app.use(express.json());
 
 // ============ BETTER AUTH ============
 
-// Keep Better Auth handler mounted before other API routes.
-app.all("/api/auth/*splat", toNodeHandler(auth));
+
 
 // ============ API ROUTES ============
 
